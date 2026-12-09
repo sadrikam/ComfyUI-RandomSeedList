@@ -1,0 +1,187 @@
+{
+ "revision": 0,
+ "last_node_id": 1,
+ "last_link_id": 0,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "c3dc7004-858f-4214-ac21-96dabac5d4b0",
+   "pos": [
+    100,
+    100
+   ],
+   "size": [
+    420,
+    220
+   ],
+   "flags": {},
+   "order": 0,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "SEED_LIST",
+     "type": "STRING",
+     "slot_index": 0,
+     "links": []
+    }
+   ],
+   "properties": {
+    "proxyWidgets": [
+     [
+      "10",
+      "count"
+     ],
+     [
+      "10",
+      "generate"
+     ],
+     [
+      "10",
+      "fixed_index"
+     ],
+     [
+      "10",
+      "fixed_seed"
+     ]
+    ]
+   },
+   "widgets_values": [],
+   "title": "Random Seed List"
+  }
+ ],
+ "links": [],
+ "groups": [],
+ "config": {},
+ "extra": {},
+ "version": 0.4,
+ "definitions": {
+  "subgraphs": [
+   {
+    "id": "c3dc7004-858f-4214-ac21-96dabac5d4b0",
+    "version": 1,
+    "state": {},
+    "revision": 0,
+    "config": {},
+    "name": "Random Seed List",
+    "inputNode": {
+     "id": -10,
+     "bounding": [
+      400,
+      -180,
+      200,
+      60
+     ]
+    },
+    "outputNode": {
+     "id": -20,
+     "bounding": [
+      1400,
+      -180,
+      200,
+      60
+     ]
+    },
+    "inputs": [],
+    "outputs": [
+     {
+      "id": "520aa1a8-4274-403d-816e-5aeab2bb16f8",
+      "name": "SEED_LIST",
+      "type": "STRING",
+      "linkIds": [
+       1
+      ],
+      "localized_name": "SEED_LIST",
+      "label": "SEED_LIST",
+      "pos": [
+       1400,
+       -120
+      ]
+     }
+    ],
+    "widgets": [],
+    "nodes": [
+     {
+      "id": 10,
+      "type": "RandomSeedList",
+      "pos": [
+       400,
+       -100
+      ],
+      "size": [
+       420,
+       220
+      ],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [
+       {
+        "name": "count",
+        "type": "INT",
+        "widget": {
+         "name": "count"
+        }
+       },
+       {
+        "name": "generate",
+        "type": "BOOLEAN",
+        "widget": {
+         "name": "generate"
+        }
+       },
+       {
+        "name": "fixed_index",
+        "type": "INT",
+        "widget": {
+         "name": "fixed_index"
+        }
+       },
+       {
+        "name": "fixed_seed",
+        "type": "INT",
+        "widget": {
+         "name": "fixed_seed"
+        }
+       }
+      ],
+      "outputs": [
+       {
+        "name": "SEED_LIST",
+        "type": "STRING",
+        "slot_index": 0,
+        "links": [
+         1
+        ]
+       }
+      ],
+      "properties": {
+       "Node name for S&R": "RandomSeedList"
+      },
+      "widgets_values": [
+       4,
+       true,
+       0,
+       0
+      ],
+      "title": "Random Seed List"
+     }
+    ],
+    "groups": [],
+    "links": [
+     {
+      "id": 1,
+      "origin_id": 10,
+      "origin_slot": 0,
+      "target_id": -20,
+      "target_slot": 0,
+      "type": "STRING"
+     }
+    ],
+    "extra": {},
+    "category": "utils/seed",
+    "description": "Generate 1-10 random seeds as a comma-separated string; pin one position or switch to static mode."
+   }
+  ]
+ }
+}
