@@ -36,6 +36,8 @@ Examples:
 
 `subgraphs/Random Seed List.json` is a widget-only Subgraph that wraps the node. It exposes the six seed/mode pairs and outputs `SEED_LIST`. Add it from the Subgraphs menu or load the JSON, then connect `SEED_LIST` to a STRING-consuming node.
 
+For live updates of the seed fields, use the node directly (`utils/seed`): it has the same fields and logic. The Subgraph's top-level fields are proxy widgets; the extension targets all node types, but if the subgraph still shows old values after a hard refresh, use the node directly.
+
 ## Install
 
 1. Copy the folder `comfyui_random_seed_list` into `ComfyUI/custom_nodes` (or clone the repository into `custom_nodes`).
