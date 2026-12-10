@@ -1,8 +1,9 @@
 """
 Random Seed List - six seeds with per-seed modes.
 
-Pure CPU / Python standard library: no torch, no CUDA, no VRAM usage.
-Works with ComfyUI 0.38.0 and any GPU (tested on GeForce GTX 1080 Ti).
+Seed fields are text inputs so 64-bit values stay exact. Pure CPU / Python
+standard library: no torch, no CUDA, no VRAM usage. Works with ComfyUI 0.38.0
+and any GPU (tested on GeForce GTX 1080 Ti).
 """
 
 import random
@@ -13,7 +14,7 @@ MODES = ("random", "fixed", "none")
 class RandomSeedList:
     """Generate up to six seeds as a comma-separated string.
 
-    Each position has a seed value and a mode:
+    Each position has a seed value (text) and a mode:
         random - generate a new 64-bit seed
         fixed  - use the current/manual seed value
         none   - do not generate/include this seed
@@ -26,10 +27,7 @@ class RandomSeedList:
     def INPUT_TYPES(cls):
         required = {}
         for index in range(1, 7):
-            required[f"seed_{index}"] = (
-                "INT",
-                {"default": index, "min": 0, "max": 0xFFFFFFFFFFFFFFFF, "step": 1},
-            )
+            required[f"seed_{index}"] = ("STRING", {"default": str(index)})
             required[f"mode_{index}"] = (list(MODES), {"default": "fixed"})
         return {"required": required}
 
@@ -41,12 +39,12 @@ class RandomSeedList:
     def generate(self, **kwargs):
         seeds = []
         for index in range(1, 7):
-            seed = kwargs.get(f"seed_{index}", index)
+            seed = kwargs.get(f"seed_{index}", "0")
             mode = kwargs.get(f"mode_{index}", "fixed")
             try:
-                seed = int(seed)
+                seed = int(str(seed).strip())
             except Exception:
-                seed = index
+                seed = 0
             mode = str(mode).lower()
             if mode == "random":
                 seeds.append(random.SystemRandom().getrandbits(64))
