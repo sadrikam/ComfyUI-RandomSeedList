@@ -32,17 +32,17 @@
 - `mode_2 = none` → пять значений, без второй позиции.
 - Все режимы `none` → пустая строка.
 
-## Subgraph
+## Subgraph и файл для live-обновления
 
 Файл `subgraphs/Random Seed List.json` — Subgraph без входных слотов, который оборачивает ноду. Снаружи доступны шесть пар seed/mode; на выходе — `SEED_LIST`. Добавьте Subgraph из меню Subgraphs или загрузите JSON, затем подключите `SEED_LIST` к ноде, принимающей STRING.
 
-Для live-обновления полей seed используйте ноду напрямую (`utils/seed`): у неё те же поля и логика. Верхние поля Subgraph — proxy-виджеты; расширение работает для всех типов нод, но если Subgraph после жёсткого обновления всё ещё показывает старые значения, используйте ноду напрямую.
+Верхние поля Subgraph — proxy-виджеты. Расширение обновляет внутреннюю ноду, но надёжно не может перезаписать верхние proxy-значения Subgraph. Для live-обновлений используйте отдельный файл ноды **`Random Seed List.json`** в корне пакета: это сама нода `RandomSeedList` с теми же двенадцатью полями и логикой, и расширение обновляет её поля после каждого выполнения. Загружайте/добавляйте этот файл вместо Subgraph, если поля должны меняться после RUN. Subgraph остаётся для упаковки, но его верхние поля могут оставаться старыми.
 
 ## Установка
 
 1. Скопируйте папку `comfyui_random_seed_list` в `ComfyUI/custom_nodes` (или клонируйте репозиторий в `custom_nodes`).
 2. Перезапустите ComfyUI.
-3. Нода **Random Seed List** появится в `utils/seed`. Добавьте Subgraph из меню Subgraphs или загрузите `subgraphs/Random Seed List.json`.
+3. Нода **Random Seed List** появится в `utils/seed`. Для live-обновления полей добавьте/загрузите **`Random Seed List.json`** из корня пакета. Subgraph можно добавить из меню Subgraphs или загрузить `subgraphs/Random Seed List.json`, но его верхние поля — proxy и могут не обновляться после RUN.
 
 JavaScript-расширение, которое обновляет поля seed, загружается автоматически из `web/extensions/`.
 
@@ -59,7 +59,8 @@ JavaScript-расширение, которое обновляет поля seed
 | `__init__.py` | Точка входа пакета / регистрация ноды |
 | `nodes.py` | Реализация ноды `RandomSeedList` |
 | `web/extensions/random_seed_list.js` | Обновляет шесть полей seed после выполнения |
-| `subgraphs/Random Seed List.json` | Упакованный Subgraph |
+| `Random Seed List.json` | Отдельная нода `RandomSeedList` с live-обновляемыми полями (используйте её для обновлений после RUN) |
+| `subgraphs/Random Seed List.json` | Упакованный Subgraph; верхние поля — proxy и могут оставаться старыми |
 | `README_EN.md` | Английское описание |
 | `README_RU.md` | Русское описание |
 | `README.md` | Двухязычная входная страница |

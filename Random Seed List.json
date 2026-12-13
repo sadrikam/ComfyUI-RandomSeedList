@@ -1,0 +1,47 @@
+{
+  "last_node_id": 1,
+  "last_link_id": 0,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "RandomSeedList",
+      "pos": [100, 100],
+      "size": [600, 600],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "SEED_LIST",
+          "type": "STRING",
+          "slot_index": 0,
+          "links": []
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "RandomSeedList"
+      },
+      "widgets_values": [
+        "1",
+        "fixed",
+        "2",
+        "fixed",
+        "3",
+        "fixed",
+        "4",
+        "fixed",
+        "5",
+        "fixed",
+        "6",
+        "fixed"
+      ],
+      "title": "Random Seed List"
+    }
+  ],
+  "links": [],
+  "groups": [],
+  "config": {},
+  "extra": {},
+  "version": 0.4
+}

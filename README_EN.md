@@ -32,17 +32,17 @@ Examples:
 - `mode_2 = none` → five values, without the second position.
 - All modes `none` → empty string.
 
-## Subgraph
+## Subgraph and the live-update file
 
 `subgraphs/Random Seed List.json` is a widget-only Subgraph that wraps the node. It exposes the six seed/mode pairs and outputs `SEED_LIST`. Add it from the Subgraphs menu or load the JSON, then connect `SEED_LIST` to a STRING-consuming node.
 
-For live updates of the seed fields, use the node directly (`utils/seed`): it has the same fields and logic. The Subgraph's top-level fields are proxy widgets; the extension targets all node types, but if the subgraph still shows old values after a hard refresh, use the node directly.
+The Subgraph's top-level fields are proxy widgets. The frontend extension updates the inner node, but it cannot reliably rewrite the top-level proxy values of the Subgraph. For live updates use the standalone node file **`Random Seed List.json`** in the package root: it is the actual `RandomSeedList` node with the same twelve fields and logic, and the extension updates its fields after every execution. Add/load that file instead of the Subgraph when fields must change after RUN. The Subgraph remains available for packing, but its top-level fields may stay stale.
 
 ## Install
 
 1. Copy the folder `comfyui_random_seed_list` into `ComfyUI/custom_nodes` (or clone the repository into `custom_nodes`).
 2. Restart ComfyUI.
-3. The node **Random Seed List** appears in `utils/seed`. Add the Subgraph from the Subgraphs menu or load `subgraphs/Random Seed List.json`.
+3. The node **Random Seed List** appears in `utils/seed`. For live field updates add/load **`Random Seed List.json`** from the package root. You can also add the Subgraph from the Subgraphs menu or load `subgraphs/Random Seed List.json`, but its top-level fields are proxy widgets and may not update after RUN.
 
 The JavaScript extension that updates the seed fields is loaded automatically from `web/extensions/`.
 
@@ -59,7 +59,8 @@ The JavaScript extension that updates the seed fields is loaded automatically fr
 | `__init__.py` | Pack entry point / node registration |
 | `nodes.py` | `RandomSeedList` node implementation |
 | `web/extensions/random_seed_list.js` | Updates the six seed fields after execution |
-| `subgraphs/Random Seed List.json` | The packaged Subgraph |
+| `Random Seed List.json` | Standalone `RandomSeedList` node with live-updated fields (use this for RUN updates) |
+| `subgraphs/Random Seed List.json` | Packaged Subgraph; top-level fields are proxy widgets and may stay stale |
 | `README_EN.md` | This English description |
 | `README_RU.md` | Russian description |
 | `README.md` | Bilingual landing page |

@@ -1,7 +1,7 @@
 [project]
 name = "comfyui-random-seed-list"
-version = "1.2.2"
-description = "ComfyUI node + subgraph that manages six seeds with per-seed random/fixed/none modes and outputs a comma-separated string."
+version = "1.3.0"
+description = "ComfyUI node (and subgraph) that manages six seeds with per-seed random/fixed/none modes and outputs a comma-separated string. The standalone node file updates its fields after RUN; the subgraph top-level fields are proxy widgets."
 license = {text = "MIT"}
 requires-python = ">=3.10"
 dependencies = []
